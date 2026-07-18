@@ -1,5 +1,7 @@
 const productsContainer = document.querySelector(".products-container");
 
+const showMoreBtn = document.querySelector(".btn-load");
+
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const saveCart = () => {
@@ -50,8 +52,30 @@ const renderProducts = (productsList) => {
     .join("");
 };
 
+const isLastIndexOf = () => {
+  return appState.currentProductsIndex === appState.productLimit - 1;
+};
+
+const showMoreProducts = () => {
+  appState.currentProductsIndex += 1;
+  let { products, currentProductsIndex } = appState;
+  renderProducts(products[currentProductsIndex]);
+  if (isLastIndexOf()) {
+    showMoreBtn.classList.add("hidden");
+  }
+};
+
+const setshowMoreVisibility = () => {
+  if (!appState.activeFilter) {
+    showMoreBtn.classList.remove("hidden");
+    return;
+  }
+  showMoreBtn.classList.add("hidden");
+};
+
 const init = () => {
-  renderProducts(productsData);
+  renderProducts(appState.products[0]);
+  showMoreBtn.addEventListener("click", showMoreProducts);
 };
 
 init();

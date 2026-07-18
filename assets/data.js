@@ -135,3 +135,18 @@ const productsData = [
     cardImg: "./assets/img/products/jolie.png",
   },
 ];
+
+const divideProductsInParts = (size) => {
+  let productsList = [];
+  for (let i = 0; i < productsData.length; i += size) {
+    productsList.push(productsData.slice(i, i + size));
+  }
+  return productsList;
+};
+
+const appState = {
+  products: divideProductsInParts(6),
+  productLimit: divideProductsInParts(6).length,
+  currentProductsIndex: 0,
+  activeFilter: null,
+};
