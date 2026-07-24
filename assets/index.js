@@ -2,6 +2,10 @@ const productsContainer = document.querySelector(".products-container");
 
 const showMoreBtn = document.querySelector(".btn-load");
 
+const categoriesContainer = document.querySelector(".categories");
+
+const categoriesList = document.querySelectorAll(".category");
+
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const saveCart = () => {
@@ -73,9 +77,55 @@ const setshowMoreVisibility = () => {
   showMoreBtn.classList.add("hidden");
 };
 
+const changeBtnActiveState = (selectedCategory) => {
+  const categories = [...categoriesList];
+  categories.forEach((categoryBtn) => {
+    if (categoryBtn.dataset.category !== selectedCategory) {
+      categoryBtn.classList.remove("active");
+      return;
+    }
+    categoryBtn.classList.add("active");
+  });
+};
+
+const changeFilterState = (btn) => {
+  appState.activeFilter = btn.dataset.category;
+  changeBtnActiveState(appState.activeFilter);
+  setshowMoreVisibility(appState.activeFilter);
+};
+
+const applyFilter = ({ target }) => {
+  if (!isInactiveFilterBtn(target)) {
+    return;
+  }
+  changeFilterState(target);
+  productsContainer.innerHTML = "";
+  if (appState.activeFilter) {
+    renderFilteredProducts();
+    appState.currentProductsIndex = 0;
+    return;
+  }
+  renderProducts(appState.products[0]);
+};
+
+const isInactiveFilterBtn = (element) => {
+  return (
+    element.classList.contains("category") &&
+    !element.classList.contains("active")
+  );
+};
+
+const renderFilteredProducts = () => {
+  const filteredProducts = productsData.filter((product) => {
+    return product.category === appState.activeFilter;
+  });
+  renderProducts(filteredProducts);
+};
+
 const init = () => {
   renderProducts(appState.products[0]);
   showMoreBtn.addEventListener("click", showMoreProducts);
+  categoriesContainer.addEventListener("click", applyFilter);
 };
 
 init();
