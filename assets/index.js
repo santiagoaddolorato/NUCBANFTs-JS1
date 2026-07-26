@@ -6,6 +6,16 @@ const categoriesContainer = document.querySelector(".categories");
 
 const categoriesList = document.querySelectorAll(".category");
 
+const cartBtn = document.querySelector(".cart-label");
+
+const menuBtn = document.querySelector(".menu-label");
+
+const cartMenu = document.querySelector(".cart");
+
+const barsMenu = document.querySelector(".navbar-list");
+
+const overlay = document.querySelector(".overlay");
+
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 const saveCart = () => {
@@ -122,10 +132,59 @@ const renderFilteredProducts = () => {
   renderProducts(filteredProducts);
 };
 
+const toggleCart = () => {
+  cartMenu.classList.toggle("open-cart");
+  if (barsMenu.classList.contains("open-menu")) {
+    barsMenu.classList.remove("open-menu");
+    return;
+  }
+  overlay.classList.toggle("show-overlay");
+};
+
+const toggleMenu = () => {
+  barsMenu.classList.toggle("open-menu");
+  if (cartMenu.classList.contains("open-cart")) {
+    cartMenu.classList.remove("open-cart");
+    return;
+  }
+  overlay.classList.toggle("show-overlay");
+};
+
+const closeOnScroll = () => {
+  if (
+    !barsMenu.classList.contains("open-menu") &&
+    !cartMenu.classList.contains("open-cart")
+  ) {
+    return;
+  }
+  barsMenu.classList.remove("open-menu");
+  cartMenu.classList.remove("open-cart");
+  overlay.classList.remove("show-overlay");
+};
+
+const closeOnClick = (e) => {
+  if (!e.target.classList.contains("navbar-link")) {
+    return;
+  }
+  barsMenu.classList.remove("open-menu");
+  overlay.classList.remove("show-overlay");
+};
+
+const closeOnOverlayClick = () => {
+  barsMenu.classList.remove("open-menu");
+  cartMenu.classList.remove("open-cart");
+  overlay.classList.remove("show-overlay");
+};
+
 const init = () => {
   renderProducts(appState.products[0]);
   showMoreBtn.addEventListener("click", showMoreProducts);
   categoriesContainer.addEventListener("click", applyFilter);
+  cartBtn.addEventListener("click", toggleCart);
+  menuBtn.addEventListener("click", toggleMenu);
+  window.addEventListener("scroll", closeOnScroll);
+  barsMenu.addEventListener("click", closeOnClick);
+  overlay.addEventListener("click", closeOnOverlayClick);
 };
 
 init();
